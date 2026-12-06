@@ -1,0 +1,27 @@
+@startuml use-case
+title Personal website - use cases
+left to right direction
+actor "Visitor\n(teacher, recruiter,\nstudent, parent)" as V
+actor "Amina\n(owner)" as A
+rectangle "Personal website" {
+  usecase "UC-01 Read introduction" as UC1
+  usecase "UC-02 Switch language\n(kk / ru / en)" as UC2
+  usecase "UC-03 Explore timeline\n(open plaque, filter years)" as UC3
+  usecase "UC-04 Enter a room\n(education, activities,\nprojects, plans)" as UC4
+  usecase "UC-05 Send a message\n(form -> email app)" as UC5
+  usecase "UC-06 Read privacy\nstatement and credits" as UC6
+  usecase "UC-07 Update content\n(content.js + photos)" as UC7
+  usecase "UC-08 Deploy release\n(InfinityFree FTP)" as UC8
+}
+V --> UC1
+V --> UC2
+V --> UC3
+V --> UC4
+V --> UC5
+V --> UC6
+UC3 ..> UC4 : <<extend>>
+UC5 ..> UC6 : <<include>>\nconsent text
+A --> UC7
+A --> UC8
+UC7 ..> UC8 : <<precedes>>
+@enduml

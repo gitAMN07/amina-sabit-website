@@ -1,0 +1,8 @@
+digraph G { rankdir=LR; compound=true; node [shape=component, style=filled, fillcolor="#f3efe7", fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=9];
+ V [label="Visitor\n(browser)", shape=oval];
+ subgraph cluster_if { label="InfinityFree - Apache, HTTPS"; style=rounded; HT [label=".htaccess\nHTTPS, headers, 404", shape=note];
+  Pages [label="7 HTML page shells"]; Content [label="content.js\nSITE + I18N (kk, ru, en)"]; CSS [label="style.css"]; Img [label="assets/img\n(own photos)", shape=folder];
+  subgraph cluster_app { label="app.js"; style=dashed; LS [label="Language service"]; LY [label="Layout"]; TL [label="Timeline + slider"]; RM [label="Room renderers"]; EX [label="Exhibit frame"]; CF [label="Contact form"]; } }
+ WM [label="upload.wikimedia.org", shape=cylinder]; GF [label="Google Fonts", shape=cylinder]; MAIL [label="Visitor's email app", shape=oval];
+ V -> HT [label="HTTPS GET"]; HT -> Pages; Pages -> Content; Pages -> LS [lhead=cluster_app]; Pages -> CSS;
+ LS -> Content [label="t()"]; RM -> EX; RM -> CF; EX -> Img; EX -> WM; CSS -> GF; CF -> MAIL [label="mailto:"]; }

@@ -1,0 +1,32 @@
+@startuml components
+title Component diagram - static site on InfinityFree
+node "InfinityFree (Apache, HTTPS)" {
+  artifact ".htaccess\nHTTPS redirect, UTF-8,\nsecurity headers, 404" as HT
+  folder "htdocs" {
+    component "Page shells\nindex, education, activities,\nprojects, plans, contact, 404" as Pages
+    component "content.js\nSITE (timeline, photos, subjects, contact)\nI18N (kk, ru, en)" as Content
+    component "app.js" as App {
+      [Language service\ndetectLanguage, t(), setLanguage]
+      [Layout\nrenderHeader, renderFooter, setMeta]
+      [Timeline\nrenderTimeline, renderRange, renderGallery]
+      [Rooms\nrenderEducation ... renderContact]
+      [Exhibit frame\nphoto + fallback slot]
+      [Contact form\nvalidate + mailto]
+    }
+    component "style.css" as CSS
+    folder "assets/img\n(own photos)" as Img
+  }
+}
+cloud "upload.wikimedia.org\n(credited real photos)" as WM
+cloud "fonts.googleapis.com" as GF
+actor Visitor
+Visitor --> Pages : HTTPS GET
+Pages --> Content
+Pages --> App
+Pages --> CSS
+App ..> Content : reads text/data
+App ..> Img : <img>
+App ..> WM : <img>
+CSS ..> GF : @font-face
+App ..> "Visitor email app" : mailto:
+@enduml

@@ -1,0 +1,27 @@
+%% Mermaid versions of the same models (render at https://mermaid.live)
+
+%% 1. Sitemap
+flowchart TD
+  H["Main hall - index.html<br/>intro, timeline / gallery, year slider"]
+  H --> E["Room I - education.html<br/>KBTU, school-lyceum, subjects"]
+  H --> A["Room II - activities.html<br/>chess, teaching, achievements"]
+  H --> P["Room III - projects.html"]
+  H --> F["Room IV - plans.html"]
+  H --> C["Room V - contact.html<br/>links, form, privacy, credits"]
+  X["404.html"] --> H
+  L{{"Language switch kk / ru / en<br/>on every page"}} -.-> H & E & A & P & F & C
+
+%% 2. Class view of app.js (paste separately)
+%% classDiagram
+%%   class Content { +SITE +I18N }
+%%   class LanguageService { -lang +detectLanguage() +t(path, vars) +setLanguage(code) }
+%%   class Layout { +renderHeader() +renderFooter() +setMeta() }
+%%   class Timeline { -state +renderTimeline() +renderRange() +renderGallery() }
+%%   class Rooms { +renderEducation() +renderActivities() +renderProjects() +renderPlans() +renderContact() }
+%%   class Exhibit { +frame(opts) +stockFrame() +myFrame() +plaque() }
+%%   class ContactForm { +validate() +submitToMailto() }
+%%   LanguageService --> Content
+%%   Layout --> LanguageService
+%%   Timeline --> LanguageService
+%%   Rooms --> Exhibit
+%%   Rooms --> ContactForm

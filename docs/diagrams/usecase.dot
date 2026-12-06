@@ -1,0 +1,4 @@
+digraph G { rankdir=LR; node [fontname="Helvetica", fontsize=10]; V [label="Visitor", shape=plaintext, image=""]; A [label="Amina (owner)", shape=plaintext];
+ subgraph cluster_s { label="Personal website"; node [shape=ellipse, style=filled, fillcolor="#f3efe7"];
+  u1 [label="UC-01 Read introduction"]; u2 [label="UC-02 Switch language"]; u3 [label="UC-03 Explore timeline"]; u4 [label="UC-04 Enter a room"]; u5 [label="UC-05 Send a message"]; u6 [label="UC-06 Read privacy + credits"]; u7 [label="UC-07 Update content"]; u8 [label="UC-08 Deploy release"]; }
+ V -> {u1 u2 u3 u4 u5 u6}; A -> {u7 u8}; u3 -> u4 [style=dashed, label="<<extend>>"]; u5 -> u6 [style=dashed, label="<<include>>"]; }

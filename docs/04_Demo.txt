@@ -1,0 +1,16 @@
+Software Engineering - TSIS #01 - Sabit Amina
+
+Public HTTPS URL:    https://[your-subdomain].free.nf/
+Language links:      https://[your-subdomain].free.nf/?lang=kk   ?lang=ru   ?lang=en
+Repository:          [GitHub link]
+Final commit:        [commit hash]
+Release tag:         v1.0
+Launch date:         [date]
+Test credentials:    none - the website has no login
+
+Known limitations:
+- JavaScript is required to show content (a notice is shown otherwise).
+- The contact form opens the visitor's email app (mailto); InfinityFree free hosting does not send email.
+- Stock photographs are loaded from upload.wikimedia.org; if that server is unavailable, empty frames are shown.
+- InfinityFree may show a short browser check on the first visit and has daily traffic limits.
+- Page content is rendered in the browser, so search engines index less text than with static per-language pages.

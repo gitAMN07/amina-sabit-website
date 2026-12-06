@@ -1,0 +1,24 @@
+# InfinityFree / Apache settings
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+Options -Indexes
+
+# Always use HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header set Content-Security-Policy "default-src 'self'; img-src 'self' https://upload.wikimedia.org data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; form-action 'none'; base-uri 'self'; frame-ancestors 'self'"
+</IfModule>
+
+# Do not serve repository or documentation files if they are uploaded by mistake
+<FilesMatch "\.(md|mjs|py|puml|mmd|txt)$">
+  Require all denied
+</FilesMatch>

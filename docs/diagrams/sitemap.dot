@@ -1,0 +1,6 @@
+digraph G { rankdir=TB; bgcolor="white"; node [shape=box, style="rounded,filled", fillcolor="#f3efe7", color="#5f564c", fontname="Helvetica", fontsize=11];
+ H [label="Main hall - index.html\nintro, timeline / gallery, year slider", fillcolor="#ddd6ca"];
+ E [label="Room I - education.html\nKBTU, school-lyceum, subjects"]; A [label="Room II - activities.html\nchess, teaching, achievements"];
+ P [label="Room III - projects.html"]; F [label="Room IV - plans.html\ncybersecurity path"]; C [label="Room V - contact.html\nlinks, form, privacy, credits"];
+ X [label="404.html", style="rounded,dashed"]; L [label="Language switch kk / ru / en\n(header of every page, ?lang= + localStorage)", shape=note, fillcolor="#e8eef8"];
+ H -> {E A P F C}; X -> H [style=dashed]; L -> H [style=dotted, arrowhead=none]; }

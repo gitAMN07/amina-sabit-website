@@ -1,0 +1,25 @@
+@startuml sequence-language
+title Sequence - visitor switches language on any page
+actor Visitor
+participant "Browser" as B
+participant "app.js" as App
+participant "content.js\n(I18N, SITE)" as C
+database "localStorage" as LS
+
+Visitor -> B : opens education.html
+B -> C : load script (window.SITE, window.I18N)
+B -> App : load script
+App -> App : detectLanguage()\n?lang= -> localStorage -> navigator.language -> "en"
+App -> LS : getItem("amina-site-lang")
+LS --> App : "ru" / null
+App -> C : t("meta.education.title") ...
+App -> B : setMeta(): <html lang>, <title>, description\nrenderHeader(), renderEducation(), renderFooter()
+Visitor -> B : clicks "ҚАЗ"
+B -> App : setLanguage("kk")
+App -> LS : setItem("amina-site-lang","kk")
+App -> B : history.replaceState(?lang=kk)
+App -> App : render() with kk strings
+App --> Visitor : same page, same scroll target,\nfocus kept on the ҚАЗ button
+Visitor -> B : clicks nav link "Байланыс"
+B -> App : contact.html?lang=kk -> rendered in Kazakh
+@enduml
